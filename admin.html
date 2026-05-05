@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — UpDown Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <!-- LOGIN OVERLAY -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+      <div class="login-logo">⚙</div>
+      <div class="login-title">ADMIN ACCESS</div>
+      <div class="login-sub">UPDOWN SERVER</div>
+      <div class="login-field">
+        <input type="password" id="adminPass" placeholder="Enter admin password" autocomplete="off" />
+      </div>
+      <button class="login-btn" onclick="tryLogin()">AUTHENTICATE</button>
+      <div class="login-error" id="loginError"></div>
+      <div class="login-hint">Default password: <code>admin123</code> — change it after login</div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-wrap" id="adminWrap" style="display:none">
+
+    <header>
+      <div class="header-inner">
+        <div class="logo-block">
+          <div class="logo-icon" style="color:var(--accent2)">⚙</div>
+          <div>
+            <div class="logo-title">ADMIN PANEL</div>
+            <div class="logo-sub">UPDOWN SERVER CONTROL</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="index.html" class="back-link">← PUBLIC PAGE</a>
+          <button class="logout-btn" onclick="logout()">LOGOUT</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STATS ROW -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-label">TOTAL FILES</div>
+        <div class="stat-value" id="statFiles">0</div>
+        <div class="stat-sub">In vault</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💾</div>
+        <div class="stat-label">VAULT SIZE</div>
+        <div class="stat-value" id="statVaultSize">0 B</div>
+        <div class="stat-sub">Combined upload size</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">☁</div>
+        <div class="stat-label">STORAGE</div>
+        <div class="stat-value" style="color:var(--success)">FREE</div>
+        <div class="stat-sub">Gofile.io — unlimited</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔑</div>
+        <div class="stat-label">CONFIG</div>
+        <div class="stat-value" style="color:var(--success)">READY</div>
+        <div class="stat-sub">No setup needed</div>
+      </div>
+    </section>
+
+    <!-- ADMIN GRID -->
+    <div class="admin-grid">
+
+      <!-- SECURITY PANEL -->
+      <div class="admin-card">
+        <div class="admin-card-title">🔐 CHANGE PASSWORD</div>
+        <div class="config-fields">
+          <div class="field-group">
+            <label>CURRENT PASSWORD</label>
+            <input type="password" id="currentPass" placeholder="Current password" />
+          </div>
+          <div class="field-group">
+            <label>NEW PASSWORD</label>
+            <input type="password" id="newPass" placeholder="New password (min 6 chars)" />
+          </div>
+          <div class="field-group">
+            <label>CONFIRM NEW PASSWORD</label>
+            <input type="password" id="confirmPass" placeholder="Repeat new password" />
+          </div>
+        </div>
+        <button class="save-config-btn" onclick="changePassword()">🔐 CHANGE PASSWORD</button>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="admin-card">
+        <div class="admin-card-title">⚡ QUICK ACTIONS</div>
+        <div class="gofile-info">
+          <div class="gofile-logo">📡</div>
+          <div class="gofile-text">
+            <strong>Powered by Gofile.io</strong><br>
+            No account, no API key, no config needed.<br>
+            Supports any file size — completely free.<br>
+            Files are stored on Gofile's servers permanently.
+          </div>
+        </div>
+        <div class="quick-actions" style="margin-top:20px">
+          <button class="qa-btn" onclick="window.open('https://gofile.io','_blank')">↗ OPEN GOFILE.IO</button>
+          <button class="qa-btn danger" onclick="clearVault()">🗑 CLEAR ENTIRE VAULT</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VAULT FILES (admin view with delete) -->
+    <section class="vault-section">
+      <div class="vault-header">
+        <div class="vault-title">
+          <span class="vault-icon">🗄</span> VAULT FILES
+          <span class="file-count" id="fileCount">0 FILES</span>
+        </div>
+      </div>
+      <div class="files-grid" id="filesGrid">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">💾</div>
+          <div>No checkpoints uploaded yet.</div>
+          <div class="empty-hint">Upload files from the public page.</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /admin-wrap -->
+
+  <div class="toast" id="toast"></div>
+  <script src="shared.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
